@@ -208,17 +208,16 @@ export function DocsShell({ children }: { children: React.ReactNode }) {
                 </BreadcrumbList>
               </Breadcrumb>
             </div>
-            <div className="flex items-center gap-4">
+            <div className="flex shrink-0 items-center gap-2 sm:gap-4">
               <DocsSearch />
               <Button
-                variant="ghost"
                 size="sm"
                 nativeButton={false}
-                render={<Link href="/docs/external-apis" />}
-                className="hidden gap-1.5 text-xs md:inline-flex"
+                render={<a href="https://avbot.marketing.avolvelabs.com/" />}
+                className="gap-1.5 text-xs"
               >
-                API reference
-                <ArrowUpRight className="size-3.5" />
+                Login
+                <ArrowUpRight className="size-3.5" aria-hidden="true" />
               </Button>
             </div>
           </header>
