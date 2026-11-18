@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AV Bot documentation
 
-## Getting Started
+A standalone Next.js App Router documentation app using Tailwind CSS and official
+shadcn/ui Base UI components. All documentation lives under `/docs`; `/` redirects
+to `/docs`.
 
-First, run the development server:
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000/docs`. To use another port:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run dev -- --port 3002
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Pages
 
-## Learn More
+| Route                 | Content                                                                      |
+| --------------------- | ---------------------------------------------------------------------------- |
+| `/docs`               | Overview, guide navigation, and first API request                            |
+| `/docs/integration`   | Prerequisites, tenant authentication, connections, and inbox embedding       |
+| `/docs/template`      | Template lifecycle, dynamic parameters, media, buttons, and sender selection |
+| `/docs/whatsapp`      | Direct/SQS send paths, tenant rate limits, delivery, inbox, and webhooks     |
+| `/docs/external-apis` | Public template-list and send APIs, examples, errors, and retry behavior     |
 
-To learn more about Next.js, take a look at the following resources:
+The app includes a responsive shadcn sidebar, active route highlighting, mobile
+navigation, keyboard-accessible search (`Cmd/Ctrl+K`), code-copy buttons, cURL and
+JavaScript example tabs, and a section index on wide screens.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Update the documentation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Page content: `app/docs/**/page.tsx`.
+- Navigation, search headings, section index, and shared examples: `lib/docs.ts`.
+- Backend origin: `BACKEND_URL` in `lib/constants.ts`; `API_BASE_URL` and all
+  backend request examples derive from it. Change this one value to update the
+  documentation app’s backend origin.
+- Shared article and navigation components: `components/docs/`.
+- Official shadcn/ui components: `components/ui/`; configuration: `components.json`.
+- Theme and article typography: `app/globals.css`.
 
-## Deploy on Vercel
+The shadcn configuration, shared UI component sources, utility, mobile hook, and
+light/dark theme are copied from `../client`. The shared section at the start of
+`app/globals.css` matches the client theme exactly, including colors, font stacks,
+radius, shadows, and tracking. Documentation content styles follow that section
+and use its theme tokens. When updating the design, keep both projects in sync.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+When adding a guide, create its page under `app/docs/`, add its entry and section
+IDs to `lib/docs.ts`, and use the shared `DocArticle` and `Section` components.
+Keep section IDs consistent so search and the table of contents link correctly.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The site does not call the API or send WhatsApp messages. Examples contain
+tenant/token placeholders and the shared configured backend origin; readers run
+them from their integration backend. No API token or database connection is required to
+run the documentation app.
+
+Content follows the implementation in `../server`, especially `PUBLIC_API.md`,
+`CHAT.md`, the public API controllers, and the shared WhatsApp rate limiter.
+
+## Verify and build
+
+```bash
+npx tsc --noEmit
+npm run build
+npm run start
+```
+
+Typography uses the same font stacks and fallbacks as the client, with no
+separate Google Font loading. All current documentation pages are statically
+prerendered.
