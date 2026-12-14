@@ -8,7 +8,14 @@ import {
   Section,
 } from "@/components/docs/article";
 import { CodeBlock, RequestExample } from "@/components/docs/code-block";
-import { listCurl, listJavascript, sendCurl, sendJavascript } from "@/lib/docs";
+import {
+  listCurl,
+  listJavascript,
+  sendCurl,
+  sendJavascript,
+  messagesCurl,
+  messagesJavascript,
+} from "@/lib/docs";
 import { API_BASE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = { title: "External APIs" };
@@ -16,9 +23,10 @@ export const metadata: Metadata = { title: "External APIs" };
 export default function ExternalApisPage() {
   return (
     <DocArticle slug="external-apis">
-      <Notice title="Two endpoints. Your tenant’s data." tip>
+      <Notice title="Your tenant’s messages and templates" tip>
         Discover templates first, then use their input keys and sender IDs to
-        build your send request. Both endpoints accept POST with JSON.
+        build your send request. Fetch message history with GET; template
+        listing and sending accept POST with JSON.
       </Notice>
       <Section id="base-url" title="Base URL and authentication">
         <CodeBlock
@@ -28,14 +36,216 @@ export default function ExternalApisPage() {
         />
         <p>
           Every request needs a positive numeric <code>tenantId</code> in the
-          JSON body. The token must belong to that active tenant. Keep it on
-          your integration backend.
+          query string for GET or JSON body for POST. The token must belong to
+          that active tenant. Keep it on your integration backend.
         </p>
         <p>
           You can attach <code>X-Request-ID</code> with a valid UUID to
           correlate logs. The API returns a request ID in its response headers.
           It is not an idempotency key.
         </p>
+      </Section>
+      <Section id="list-messages" title="Fetch messages">
+        <Endpoint method="GET" path="/api/v1/messages" />
+        <p>
+          Fetch saved incoming and outgoing WhatsApp messages for the
+          authenticated tenant. Query parameters select the tenant, message
+          type, contact, and page. The tenant ID must match your bearer token.
+        </p>
+        <Notice title="Required: tenantId and your bearer token" tip>
+          The only mandatory query parameter is <code>tenantId</code>. Every
+          request also needs{" "}
+          <code>Authorization: Bearer YOUR_TENANT_TOKEN</code> in its headers.
+          The token must belong to the selected active tenant. This GET endpoint
+          needs no JSON body or Content-Type header.
+        </Notice>
+        <CodeBlock
+          language="http"
+          title="Minimum request"
+          code={
+            "GET /api/v1/messages?tenantId=12\nAuthorization: Bearer YOUR_TENANT_TOKEN"
+          }
+        />
+        <DataTable
+          headers={[
+            "Query parameter",
+            "Required?",
+            "Default / allowed values",
+            "Purpose",
+          ]}
+          rows={[
+            [
+              <code key="tenant">tenantId</code>,
+              "Yes",
+              "No default. Positive integer: 1–2147483647.",
+              "Select the active tenant belonging to the bearer token.",
+            ],
+            [
+              <code key="type">type</code>,
+              "No",
+              "Omitted: all types. Accepts TEXT, TEMPLATE, IMAGE, VIDEO, AUDIO, DOCUMENT, LOCATION, INTERACTIVE, SYSTEM. Values are uppercase.",
+              "Filter by message type; use TEMPLATE for template messages only.",
+            ],
+            [
+              <code key="phone">phone</code>,
+              "No",
+              "Omitted: all contacts. Example: 919876543210.",
+              "Match the contact’s phone or WhatsApp number. Formatting is ignored; ten-digit Indian mobiles are normalized to 91.",
+            ],
+            [
+              <code key="page">page</code>,
+              "No",
+              "Default 1. Allowed: 1–10000.",
+              "Choose the page number, starting at 1.",
+            ],
+            [
+              <code key="size">pageSize</code>,
+              "No",
+              "Default 50. Allowed: 1–100.",
+              "Maximum number of messages returned per page.",
+            ],
+          ]}
+        />
+        <CodeBlock
+          language="http"
+          title="Example: page 21 for tenant 12"
+          code={
+            "GET /api/v1/messages?tenantId=12&page=21\nAuthorization: Bearer YOUR_TENANT_TOKEN"
+          }
+        />
+        <p>
+          This example returns page 21 of tenant 12’s incoming and outgoing
+          messages across all contacts and message types. With the default{" "}
+          <code>pageSize=50</code>, it skips the first 1,000 matching messages
+          and returns up to 50. To request 21 messages on the first page, use{" "}
+          <code>?tenantId=12&amp;pageSize=21</code> instead.
+        </p>
+        <RequestExample curl={messagesCurl} javascript={messagesJavascript} />
+        <p>
+          Pass the mobile number in <code>phone</code>. Neither a database
+          contact ID nor a Salesforce contact ID is required. If your number
+          starts with <code>+</code>, encode it as <code>%2B</code> in a URL, or
+          use <code>URLSearchParams</code> / cURL’s{" "}
+          <code>--data-urlencode</code>. The old <code>contactId</code> query
+          parameter returns <code>400</code>; the response’s{" "}
+          <code>contactId</code> remains the internal database UUID.
+        </p>
+        <CodeBlock
+          title="200 · Example response"
+          code={JSON.stringify(
+            {
+              success: true,
+              data: [
+                {
+                  id: "33333333-3333-4333-8333-333333333333",
+                  tenantId: 1,
+                  contactId: "44444444-4444-4444-8444-444444444444",
+                  conversationId: null,
+                  providerMessageId: "wamid.EXAMPLE",
+                  parentMessageId: null,
+                  direction: "OUTBOUND",
+                  type: "TEMPLATE",
+                  status: "DELIVERED",
+                  content: "Hello Alex, order ORD-123 is ready.",
+                  attachments: [],
+                  templateName: "order_update",
+                  templateLanguage: "en_US",
+                  templateParameters: { "body.1": "Alex", "body.2": "ORD-123" },
+                  errorCode: null,
+                  queuedAt: "2026-12-10T04:30:00.000Z",
+                  sentAt: "2026-12-10T04:30:01.000Z",
+                  deliveredAt: "2026-12-10T04:30:02.000Z",
+                  readAt: null,
+                  failedAt: null,
+                  receivedAt: null,
+                  createdAt: "2026-12-10T04:30:00.000Z",
+                },
+              ],
+              page: 1,
+              pageSize: 20,
+              hasMore: false,
+            },
+            null,
+            2,
+          )}
+        />
+        <p>
+          Results are newest first by <code>createdAt</code>, with message ID
+          breaking ties. Filters apply before pagination. Increase{" "}
+          <code>page</code>
+          while <code>hasMore</code> is true, keeping filters and page size
+          unchanged. New messages can shift page boundaries between requests.
+        </p>
+        <p>
+          Empty results and pages past the end return <code>data: []</code> and
+          <code>hasMore: false</code>. A number found only in another tenant
+          also returns an empty list. Timestamps use ISO 8601; unavailable
+          values are null. Each message includes an <code>attachments</code>
+          array. Raw provider payloads, binary file contents, S3 keys, and
+          integration credentials are excluded. This endpoint reads saved
+          history without calling Meta or requiring Redis.
+        </p>
+      </Section>
+      <Section id="download-attachment" title="Download a saved attachment">
+        <Endpoint
+          method="GET"
+          path="/api/v1/messages/:messageId/attachments/:attachmentId/content"
+        />
+        <p>
+          Incoming images, stickers, audio, videos, and documents are streamed
+          to S3 by the webhook worker. Fetch message history, then use an
+          attachment’s
+          <code>downloadPath</code> with your tenant bearer token to download
+          the saved file. Include the matching <code>tenantId</code> query
+          parameter.
+        </p>
+        <CodeBlock
+          title="Example attachment in a message response"
+          code={JSON.stringify(
+            {
+              id: "55555555-5555-4555-8555-555555555555",
+              mediaType: "image",
+              mimeType: "image/jpeg",
+              fileName: "photo.jpg",
+              fileSizeBytes: 12345,
+              caption: null,
+              url: "https://avbot.s3.ap-south-1.amazonaws.com/tenants/1/media-inbound/55555555-5555-4555-8555-555555555555.jpg?...",
+              downloadPath:
+                "/api/v1/messages/33333333-3333-4333-8333-333333333333/attachments/55555555-5555-4555-8555-555555555555/content?tenantId=1",
+            },
+            null,
+            2,
+          )}
+        />
+        <CodeBlock
+          language="bash"
+          title="Download from your integration backend"
+          code={`curl '${API_BASE_URL}/messages/33333333-3333-4333-8333-333333333333/attachments/55555555-5555-4555-8555-555555555555/content?tenantId=1' \\
+  --header 'Authorization: Bearer YOUR_TENANT_TOKEN' \\
+  --output photo.jpg`}
+        />
+        <p>
+          The response streams S3 file bytes. It keeps working after Meta’s
+          media ID expires, as long as the S3 object is retained and your tenant
+          token is valid. Documents download as attachments; supported images,
+          audio, and video can be displayed inline. No Meta credentials are
+          exposed. Each saved attachment also includes a fresh signed S3
+          <code>url</code> using the same bucket/domain as the media gallery.
+          This URL is valid for one hour. Refresh history to renew it, or use
+          the authenticated <code>downloadPath</code>. Only S3 keys are stored
+          in the database; URLs are generated when returning data.
+        </p>
+        <p>
+          While saving is pending, <code>url</code> and{" "}
+          <code>downloadPath</code> are null and direct downloads return{" "}
+          <code>409</code>. Foreign or missing attachments return
+          <code>404</code>; invalid IDs return <code>400</code>; token or tenant
+          errors return <code>403</code>. Uncaptioned files can still have null
+          text <code>content</code>.
+        </p>
+        <InlineLink href="/docs/whatsapp#inbound-media">
+          Read how incoming media is saved
+        </InlineLink>
       </Section>
       <Section id="list-templates" title="List templates">
         <Endpoint path="/api/v1/templates" />

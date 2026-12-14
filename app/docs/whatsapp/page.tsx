@@ -169,11 +169,62 @@ export default function WhatsAppPage() {
         </p>
         <p>
           Inbox media sharing supports gallery JPG/PNG images up to 5 MB and
-          supported PDFs. Inbound attachments use the tenant’s provider
-          credentials on the backend.
+          supported PDFs. Saved incoming attachments are streamed from S3 after
+          tenant authorization.
         </p>
         <InlineLink href="/docs/integration#embed">
           Embed the inbox in another application
+        </InlineLink>
+      </Section>
+      <Section id="inbound-media" title="Keep incoming media in S3">
+        <p>
+          When the webhook worker receives an image, sticker, audio file, video,
+          or document, it streams the file from Meta into your configured S3
+          bucket. Chat and message API downloads read the saved S3 object, so
+          they continue working after Meta’s download window closes.
+        </p>
+        <CodeBlock
+          language="text"
+          title="Incoming media object key"
+          code="tenants/{tenantId}/media-inbound/{attachmentUUID}.{extension}"
+        />
+        <p>
+          New incoming uploads use <code>tenants</code>. Existing files and
+          database keys are not moved or rewritten by this path change. Gallery
+          uploads keep their existing <code>tenants/{"{tenantId}"}/media/</code>{" "}
+          prefix. Known-size files stream directly to S3, including small images
+          and stickers. Unknown-size files use multipart uploads with 5 MiB
+          parts and one part in flight. It validates size and any supplied
+          checksum while streaming; it does not buffer the full file. Incoming
+          files may be up to 100 MiB.
+        </p>
+        <p>
+          A failed save leaves the webhook event retryable. The queue event is
+          acknowledged only after S3 saving and the attachment’s database update
+          finish. Replays reuse the attachment UUID and object key. The API and
+          worker both need the existing S3 configuration and access permissions.
+          Configure bucket lifecycle rules to retain these objects for your
+          required history period.
+        </p>
+        <p>
+          Run <code>npm run media:backfill-inbound</code> to scan old incoming
+          media, then <code>npm run media:backfill-inbound -- --apply</code> to
+          archive available files. The script creates missing attachments, skips
+          saved files, and reports individual failures. It can recover media
+          only while Meta still supplies the file. Unsupported events without
+          downloadable media cannot be archived. Existing provider-only
+          attachments retain their chat fallback.
+        </p>
+        <p>
+          New media and the backfill store S3 keys, without complete URLs.
+          Temporary provider URLs are removed from stored incoming media
+          metadata. Chat and message history generate a fresh one-hour signed S3
+          URL on each read, using the gallery’s configured bucket/domain. The
+          inbox uses that URL and can retry through the authenticated streaming
+          endpoint if needed.
+        </p>
+        <InlineLink href="/docs/external-apis#download-attachment">
+          Download saved attachments with the API
         </InlineLink>
       </Section>
       <Section

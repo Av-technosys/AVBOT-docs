@@ -191,11 +191,17 @@ export function DataTable({
   );
 }
 
-export function Endpoint({ path }: { path: string }) {
+export function Endpoint({
+  path,
+  method = "POST",
+}: {
+  path: string;
+  method?: "GET" | "POST";
+}) {
   return (
     <div className="my-5 flex min-w-0 items-center gap-3 rounded-lg border bg-muted/40 px-4 py-3">
       <Badge className="shrink-0 rounded-md bg-primary/10 font-mono text-[10px] text-primary">
-        POST
+        {method}
       </Badge>
       <code className="overflow-x-auto bg-transparent! p-0! text-xs!">
         {path}

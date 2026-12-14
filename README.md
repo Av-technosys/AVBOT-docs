@@ -25,7 +25,7 @@ npm run dev -- --port 3002
 | `/docs/integration`   | Prerequisites, tenant authentication, connections, and inbox embedding       |
 | `/docs/template`      | Template lifecycle, dynamic parameters, media, buttons, and sender selection |
 | `/docs/whatsapp`      | Direct/SQS send paths, tenant rate limits, delivery, inbox, and webhooks     |
-| `/docs/external-apis` | Public template-list and send APIs, examples, errors, and retry behavior     |
+| `/docs/external-apis` | Message history, filters/pagination, saved S3 attachment downloads, template APIs, errors, and retries |
 
 The app includes a responsive shadcn sidebar, active route highlighting, mobile
 navigation, keyboard-accessible search (`Cmd/Ctrl+K`), code-copy buttons, cURL and

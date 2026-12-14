@@ -60,6 +60,7 @@ export const documents = [
       { id: "rate-limits", title: "Tenant rate limits" },
       { id: "delivery", title: "Delivery and receipts" },
       { id: "inbox", title: "Chat inbox" },
+      { id: "inbound-media", title: "Incoming media storage" },
       { id: "webhooks", title: "Incoming webhooks" },
     ],
   },
@@ -70,9 +71,11 @@ export const documents = [
     group: "API reference",
     icon: "code",
     description:
-      "Authenticate, discover templates, and send WhatsApp messages from your own backend.",
+      "Authenticate, fetch message history, discover templates, and send WhatsApp messages from your own backend.",
     sections: [
       { id: "base-url", title: "Base URL and headers" },
+      { id: "list-messages", title: "Fetch messages" },
+      { id: "download-attachment", title: "Download a saved attachment" },
       { id: "list-templates", title: "List templates" },
       { id: "send-message", title: "Send a template message" },
       { id: "errors", title: "Errors and status codes" },
@@ -91,6 +94,30 @@ export const listCurl = `curl --request POST '${API_BASE_URL}/templates' \\
   --header 'Authorization: Bearer YOUR_TENANT_TOKEN' \\
   --header 'Content-Type: application/json' \\
   --data '{"tenantId": 1}'`;
+
+export const messagesCurl = `curl --get '${API_BASE_URL}/messages' \\
+  --header 'Authorization: Bearer YOUR_TENANT_TOKEN' \\
+  --data-urlencode 'tenantId=1' \\
+  --data-urlencode 'phone=919876543210' \\
+  --data-urlencode 'type=TEMPLATE' \\
+  --data-urlencode 'page=1' \\
+  --data-urlencode 'pageSize=20'`;
+
+export const messagesJavascript = `// Run this on your integration backend.
+const query = new URLSearchParams({
+  tenantId: "1",
+  phone: "919876543210", // Omit to fetch all contacts.
+  type: "TEMPLATE", // Omit to fetch all message types.
+  page: "1",
+  pageSize: "20",
+});
+const response = await fetch("${API_BASE_URL}/messages?" + query, {
+  headers: { Authorization: "Bearer " + process.env.TENANT_BEARER_TOKEN },
+});
+const result = await response.json();
+if (!response.ok) throw new Error(result.msg);
+console.log(result.data);
+// While result.hasMore is true, increment page and keep the same filters.`;
 
 export const sendBody = {
   tenantId: 1,

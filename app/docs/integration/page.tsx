@@ -65,8 +65,9 @@ export default function IntegrationPage() {
       >
         <p>
           Send the bearer token in the authorization header and the matching
-          tenant ID in the JSON body. A numeric string is also accepted for the
-          ID.
+          tenant ID in the query string for GET message history, or the JSON
+          body for POST template requests. A numeric string is also accepted for
+          the ID.
         </p>
         <CodeBlock
           language="http"

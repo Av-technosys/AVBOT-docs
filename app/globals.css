@@ -3,6 +3,9 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
 
 :root {
   --background: #f8fcfb;
@@ -40,21 +43,21 @@
   --font-sans: Plus Jakarta Sans, Quicksand, system-ui, sans-serif;
   --font-serif: Chillax, Playfair Display, serif;
   --font-mono: Fira Code, monospace;
-  --radius: 1rem;
-  --shadow-x: 0px;
-  --shadow-y: 8px;
+  --radius: 0.25rem;
+  --shadow-x: 0;
+  --shadow-y: 1px;
   --shadow-blur: 20px;
   --shadow-spread: -2px;
   --shadow-opacity: 0.08;
-  --shadow-color: hsl(171, 50%, 20%);
-  --shadow-2xs: 0px 8px 20px -2px hsl(171 50% 20% / 0.04);
-  --shadow-xs: 0px 8px 20px -2px hsl(171 50% 20% / 0.04);
-  --shadow-sm: 0px 8px 20px -2px hsl(171 50% 20% / 0.08), 0px 1px 2px -3px hsl(171 50% 20% / 0.08);
-  --shadow: 0px 8px 20px -2px hsl(171 50% 20% / 0.08), 0px 1px 2px -3px hsl(171 50% 20% / 0.08);
-  --shadow-md: 0px 8px 20px -2px hsl(171 50% 20% / 0.08), 0px 2px 4px -3px hsl(171 50% 20% / 0.08);
-  --shadow-lg: 0px 8px 20px -2px hsl(171 50% 20% / 0.08), 0px 4px 6px -3px hsl(171 50% 20% / 0.08);
-  --shadow-xl: 0px 8px 20px -2px hsl(171 50% 20% / 0.08), 0px 8px 10px -3px hsl(171 50% 20% / 0.08);
-  --shadow-2xl: 0px 8px 20px -2px hsl(171 50% 20% / 0.20);
+  --shadow-color: #194d45;
+  --shadow-2xs: 0 1px 20px -2px hsl(170.7692 50.9804% 20% / 0.04);
+  --shadow-xs: 0 1px 20px -2px hsl(170.7692 50.9804% 20% / 0.04);
+  --shadow-sm: 0 1px 20px -2px hsl(170.7692 50.9804% 20% / 0.08), 0 1px 2px -3px hsl(170.7692 50.9804% 20% / 0.08);
+  --shadow: 0 1px 20px -2px hsl(170.7692 50.9804% 20% / 0.08), 0 1px 2px -3px hsl(170.7692 50.9804% 20% / 0.08);
+  --shadow-md: 0 1px 20px -2px hsl(170.7692 50.9804% 20% / 0.08), 0 2px 4px -3px hsl(170.7692 50.9804% 20% / 0.08);
+  --shadow-lg: 0 1px 20px -2px hsl(170.7692 50.9804% 20% / 0.08), 0 4px 6px -3px hsl(170.7692 50.9804% 20% / 0.08);
+  --shadow-xl: 0 1px 20px -2px hsl(170.7692 50.9804% 20% / 0.08), 0 8px 10px -3px hsl(170.7692 50.9804% 20% / 0.08);
+  --shadow-2xl: 0 1px 20px -2px hsl(170.7692 50.9804% 20% / 0.20);
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 }
@@ -95,21 +98,21 @@
   --font-sans: Plus Jakarta Sans, Quicksand, system-ui, sans-serif;
   --font-serif: Chillax, Playfair Display, serif;
   --font-mono: Fira Code, monospace;
-  --radius: 1rem;
-  --shadow-x: 0px;
-  --shadow-y: 10px;
+  --radius: 0.25rem;
+  --shadow-x: 0;
+  --shadow-y: 1px;
   --shadow-blur: 25px;
   --shadow-spread: 0px;
   --shadow-opacity: 0.4;
-  --shadow-color: hsl(0, 0%, 0%);
-  --shadow-2xs: 0px 10px 25px 0px hsl(0 0% 0% / 0.20);
-  --shadow-xs: 0px 10px 25px 0px hsl(0 0% 0% / 0.20);
-  --shadow-sm: 0px 10px 25px 0px hsl(0 0% 0% / 0.40), 0px 1px 2px -1px hsl(0 0% 0% / 0.40);
-  --shadow: 0px 10px 25px 0px hsl(0 0% 0% / 0.40), 0px 1px 2px -1px hsl(0 0% 0% / 0.40);
-  --shadow-md: 0px 10px 25px 0px hsl(0 0% 0% / 0.40), 0px 2px 4px -1px hsl(0 0% 0% / 0.40);
-  --shadow-lg: 0px 10px 25px 0px hsl(0 0% 0% / 0.40), 0px 4px 6px -1px hsl(0 0% 0% / 0.40);
-  --shadow-xl: 0px 10px 25px 0px hsl(0 0% 0% / 0.40), 0px 8px 10px -1px hsl(0 0% 0% / 0.40);
-  --shadow-2xl: 0px 10px 25px 0px hsl(0 0% 0% / 1.00);
+  --shadow-color: #000000;
+  --shadow-2xs: 0 1px 25px 0px hsl(0 0% 0% / 0.20);
+  --shadow-xs: 0 1px 25px 0px hsl(0 0% 0% / 0.20);
+  --shadow-sm: 0 1px 25px 0px hsl(0 0% 0% / 0.40), 0 1px 2px -1px hsl(0 0% 0% / 0.40);
+  --shadow: 0 1px 25px 0px hsl(0 0% 0% / 0.40), 0 1px 2px -1px hsl(0 0% 0% / 0.40);
+  --shadow-md: 0 1px 25px 0px hsl(0 0% 0% / 0.40), 0 2px 4px -1px hsl(0 0% 0% / 0.40);
+  --shadow-lg: 0 1px 25px 0px hsl(0 0% 0% / 0.40), 0 4px 6px -1px hsl(0 0% 0% / 0.40);
+  --shadow-xl: 0 1px 25px 0px hsl(0 0% 0% / 0.40), 0 8px 10px -1px hsl(0 0% 0% / 0.40);
+  --shadow-2xl: 0 1px 25px 0px hsl(0 0% 0% / 1.00);
 }
 
 @theme inline {
@@ -163,13 +166,6 @@
   --shadow-lg: var(--shadow-lg);
   --shadow-xl: var(--shadow-xl);
   --shadow-2xl: var(--shadow-2xl);
-
-  --tracking-tighter: calc(var(--tracking-normal) - 0.05em);
-  --tracking-tight: calc(var(--tracking-normal) - 0.025em);
-  --tracking-normal: var(--tracking-normal);
-  --tracking-wide: calc(var(--tracking-normal) + 0.025em);
-  --tracking-wider: calc(var(--tracking-normal) + 0.05em);
-  --tracking-widest: calc(var(--tracking-normal) + 0.1em);
 }
 
 @layer base {
@@ -178,74 +174,5 @@
   }
   body {
     @apply bg-background text-foreground;
-    letter-spacing: var(--tracking-normal);
-  }
-}
-
-/* Documentation layout and content styles; shared theme above matches client. */
-@layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-}
-
-@layer components {
-  .doc-content > p {
-    margin-block: 0.85rem;
-    color: var(--muted-foreground);
-    font-size: 13px;
-    line-height: 1.95;
-  }
-  .doc-content h3 {
-    margin-top: 1.65rem;
-    margin-bottom: 0.55rem;
-    font-size: 14px;
-    font-weight: 550;
-    color: var(--foreground);
-  }
-  .doc-content :not(pre) > code {
-    border-radius: 4px;
-    background: var(--muted);
-    padding: 2px 5px;
-    font-family: var(--font-mono);
-    font-size: 0.85em;
-    color: var(--accent-foreground);
-    overflow-wrap: anywhere;
-  }
-  .check-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.95rem;
-    margin-block: 1.5rem;
-    padding: 0;
-    list-style: none;
-  }
-  .check-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.75rem;
-    color: var(--muted-foreground);
-    font-size: 13px;
-    line-height: 1.65;
-  }
-  .check-list svg {
-    margin-top: 3px;
-  }
-}
-
-::selection {
-  background: var(--accent);
-  color: var(--accent-foreground);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
   }
 }
