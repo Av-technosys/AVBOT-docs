@@ -168,9 +168,13 @@ export default function WhatsAppPage() {
           contacts cannot be messaged.
         </p>
         <p>
-          Inbox media sharing supports gallery JPG/PNG images up to 5 MB and
-          supported PDFs. Saved incoming attachments are streamed from S3 after
-          tenant authorization.
+          Share uploaded JPG/PNG images up to 5 MB, MP4/3GP videos and supported
+          audio up to 16 MB, and PDF, text, Word, Excel, or PowerPoint documents
+          up to 100 MB. WebP stickers must be 512 × 512 pixels and at most 100 KB
+          for static stickers or 500 KB for animated stickers. Audio and stickers
+          cannot include captions. Template headers accept compatible images,
+          videos, or PDFs. Saved attachments are streamed from S3 after tenant
+          authorization.
         </p>
         <InlineLink href="/docs/integration#embed">
           Embed the inbox in another application
